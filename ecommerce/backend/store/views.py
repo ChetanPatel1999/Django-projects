@@ -44,6 +44,18 @@ def add_to_cart(request):
     if not created:
         cart_item.quantity += 1
         cart_item.save()
+    return Response({'message': 'Product added to cart', 'cart': CartSerializer(cart).data})   
+
+@api_view(['POST'])
+def remove_from_cart(request):
+    product_id = request.data.get('product_id')
+    cart = Cart.objects.get(user=None)
+    try:
+        cart_item = CartItem.objects.get(cart=cart, product_id=product_id)
+        cart_item.delete()
+        return Response({'message': 'Product removed from cart', 'cart': CartSerializer(cart).data})
+    except CartItem.DoesNotExist:
+        return Response({'error': 'Product not found in cart'}, status=404) 
 
 
 

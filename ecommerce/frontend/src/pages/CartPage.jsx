@@ -51,6 +51,7 @@ const CartPage = () => {
                         </div>
                         <div className="mt-6 border-t-2 pt-5 text-center">
                             <p className="text-xl font-bold">Total Price: ${totalPrice}</p>
+                            <Link to="/checkout" className="block mt-4 bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700 font-medium active:scale-95 cursor-pointer transition-all">Proceed to Checkout</Link>
                         </div>
 
 

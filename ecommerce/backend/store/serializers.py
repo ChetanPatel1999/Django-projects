@@ -1,5 +1,6 @@
 from .models import CartItem, Product, Category,Cart
 from rest_framework import serializers
+from django.contrib.auth.models import User
 
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
@@ -25,6 +26,26 @@ class CartSerializer(serializers.ModelSerializer):
     total = serializers.DecimalField(max_digits=10, decimal_places=2, read_only=True)
     class Meta:
         model = Cart
-        fields = '__all__'        
+        fields = '__all__'     
+
+class UserSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email']
+
+class RegisterSerializer(serializers.ModelSerializer):
+    password = serializers.CharField(write_only=True)
+    password2 = serializers.CharField(write_only=True)
+    class Meta:
+        model = User
+        fields = ['id', 'username', 'email', 'password', 'password2']
+
+    def create(self, validated_data):
+        if validated_data['password'] != validated_data['password2']:
+            raise serializers.ValidationError("Passwords do not match")
+        user = User.objects.create_user(username=validated_data['username'], email=validated_data['email'], password=validated_data['password'])
+        return user
+
+
 
 

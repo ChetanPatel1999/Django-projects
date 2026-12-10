@@ -6,15 +6,39 @@ import { useNavigate } from 'react-router-dom'
 const CheckOutPage = () => {
     const apiUrl = import.meta.env.VITE_API_URL
     const navigate = useNavigate()
+    const { clearCart } = useContext(CartContextObject)
     const [form, setForm] = useState({
         name: '',
         address: '',
         phone: '',
         payment_method: 'cash',
     })
-    const formHandler = (e) => {
+    const [loading, setLoading] = useState(false);
+    const [message, setMessage] = useState(null);
+
+    const formHandler = async (e) => {
         e.preventDefault()
-        
+        setLoading(true)
+        setMessage("")
+        const response = await fetch(`${apiUrl}/store/orders/create/`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(form)
+        });
+
+        const data = await response.json()
+        setLoading(false)
+        if (data.error) {
+            setMessage(data.error)
+        } else {
+            setMessage(data.message)
+            clearCart()
+            setTimeout(() => {
+                navigate('/')
+            }, 2000)
+        }
     }
     return (
 
@@ -63,8 +87,9 @@ const CheckOutPage = () => {
                         type="submit"
                         className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 font-medium active:scale-95 cursor-pointer transition-all"
                     >
-                        Place Order
+                        {loading ? "processing" : "place order"}
                     </button>
+                    <p className='text-green-500 text-center font-semibold'>{message}</p>
                 </form>
             </div>
         </div>

@@ -44,9 +44,9 @@ const CartProvider = ({ children }) => {
                 headers: {
                     'Content-Type': 'application/json'
                 },
-                body: JSON.stringify({ product_id: item.id})
+                body: JSON.stringify({ product_id: item.id })
             });
-           fetchCartItems(); // Refresh cart items after adding
+            fetchCartItems(); // Refresh cart items after adding
         } catch (error) {
             console.error('Error adding to cart:', error);
         }
@@ -94,8 +94,12 @@ const CartProvider = ({ children }) => {
         }
     }
 
+    const clearCart = () => {
+        setCartItems([])
+        setTotalPrice(0)
+    }
     return (
-        <CartContextObject.Provider value={{ cartItems, addToCart, removeFromCart, updateCartItemQuantity, totalPrice }}>
+        <CartContextObject.Provider value={{ cartItems, addToCart, clearCart, removeFromCart, updateCartItemQuantity, totalPrice }}>
             {children}
         </CartContextObject.Provider>
     )

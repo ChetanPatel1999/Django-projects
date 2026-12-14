@@ -2,7 +2,11 @@ import React from 'react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { saveTokens } from '../util/auth'
+import { useContext } from 'react'
+import { CartContextObject } from '../context/CartContext.jsx'
 const LogIn = () => {
+    const { handleAuthChange } = useContext(CartContextObject);
+
     const [formData, setFormData] = useState({
         username: '',
         password: ''
@@ -26,6 +30,7 @@ const LogIn = () => {
                 saveTokens(data)
                 setMessage('Login successful')
                 setTimeout(() => {
+                    handleAuthChange(); // Update authentication state in context
                     navigate('/')
                 }, 1000)
             } else {

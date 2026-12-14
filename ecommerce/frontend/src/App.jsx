@@ -10,7 +10,7 @@ import RegisterPage from './pages/RegisterPage'
 import PrivateRouter from './components/PrivateRouter'
 const App = () => {
   return (
-    <div className="w-full h-screen bg-gray-200 ">
+    <div className="w-full h-screen bg-gray-200 pt-25  overflow-auto">
       <Navbar />
       <Routes>
         <Route path="/" element={<ProductList />} />

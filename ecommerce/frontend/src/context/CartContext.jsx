@@ -2,13 +2,20 @@ import React from 'react'
 import { createContext, useState } from 'react'
 import { useEffect } from 'react'
 import { authFatch } from '../util/auth'
+import { getAccessToken } from '../util/auth'
 export const CartContextObject = createContext()
 const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([])
     const [totalPrice, setTotalPrice] = useState(0)
+    const [isLoggedIn, setIsLoggedIn] = useState(!!getAccessToken())
 
     const apiUrl = import.meta.env.VITE_API_URL
 
+    const handleAuthChange = () => {
+
+        setIsLoggedIn(!!getAccessToken());
+        fetchCartItems(); // Refresh cart items when authentication state changes
+    }
     const fetchCartItems = async () => {
         try {
             const response = await authFatch(`${apiUrl}/store/cart/`);
@@ -100,7 +107,7 @@ const CartProvider = ({ children }) => {
         setTotalPrice(0)
     }
     return (
-        <CartContextObject.Provider value={{ cartItems, addToCart, clearCart, removeFromCart, updateCartItemQuantity, totalPrice }}>
+        <CartContextObject.Provider value={{ cartItems, addToCart, clearCart, removeFromCart, updateCartItemQuantity, totalPrice, isLoggedIn, handleAuthChange, setIsLoggedIn, fetchCartItems }}>
             {children}
         </CartContextObject.Provider>
     )

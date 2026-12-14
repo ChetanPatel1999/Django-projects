@@ -5,18 +5,21 @@ import { useContext } from 'react';
 import { CartContextObject } from '../context/CartContext.jsx';
 import { clearTokens } from '../util/auth'
 import { getAccessToken } from '../util/auth'
+import { useState } from 'react';
+import { useEffect } from 'react';
 const Navbar = () => {
-    const { cartItems } = useContext(CartContextObject);
+    const { cartItems, isLoggedIn } = useContext(CartContextObject);
     const cartItemCount = cartItems.reduce((total, item) => total + item.quantity, 0);
     const handleLogout = () => {
         clearTokens();
         window.location.href = '/';
     }
+
     return (
-        <div className="w-full h-16 bg-white text-black flex items-center mb-5 justify-between px-4 shadow-lg">
+        <div className="w-full h-16 bg-white fixed top-0 left-0 z-50  text-black flex items-center mb-5 justify-between px-4 shadow-lg">
             <Link to="/" className="text-2xl font-bold">E-Commerce</Link>
 
-            {getAccessToken() ? (
+            {isLoggedIn ? (
                 <button onClick={handleLogout} className="bg-red-500 text-white px-4 py-2 rounded hover:bg-red-600 font-medium active:scale-95 cursor-pointer transition-all">Logout</button>
             ) : (
                 <div className="flex gap-4">

@@ -1,8 +1,8 @@
 import React from 'react'
 import { createContext, useState } from 'react'
 import { useEffect } from 'react'
+import { authFatch } from '../util/auth'
 export const CartContextObject = createContext()
-
 const CartProvider = ({ children }) => {
     const [cartItems, setCartItems] = useState([])
     const [totalPrice, setTotalPrice] = useState(0)
@@ -11,7 +11,7 @@ const CartProvider = ({ children }) => {
 
     const fetchCartItems = async () => {
         try {
-            const response = await fetch(`${apiUrl}/store/cart/`);
+            const response = await authFatch(`${apiUrl}/store/cart/`);
             const cartData = await response.json();
             setCartItems(cartData.items || []);
             setTotalPrice(cartData.total || 0);
@@ -39,10 +39,11 @@ const CartProvider = ({ children }) => {
 
     const addToCart = async (item) => {
         try {
-            const response = await fetch(`${apiUrl}/store/cart/add/`, {
+            const response = await authFatch(`${apiUrl}/store/cart/add/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
+
                 },
                 body: JSON.stringify({ product_id: item.id })
             });
@@ -59,7 +60,7 @@ const CartProvider = ({ children }) => {
 
     const removeFromCart = async (itemId) => {
         try {
-            const response = await fetch(`${apiUrl}/store/cart/remove/`, {
+            const response = await authFatch(`${apiUrl}/store/cart/remove/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'
@@ -81,7 +82,7 @@ const CartProvider = ({ children }) => {
 
     const updateCartItemQuantity = async (itemId, quantity) => {
         try {
-            const response = await fetch(`${apiUrl}/store/cart/update/`, {
+            const response = await authFatch(`${apiUrl}/store/cart/update/`, {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json'

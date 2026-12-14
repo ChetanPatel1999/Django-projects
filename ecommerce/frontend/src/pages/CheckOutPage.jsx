@@ -3,6 +3,7 @@ import { useContext } from 'react'
 import { CartContextObject } from '../context/CartContext.jsx'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import {authFatch} from '../util/auth.js'
 const CheckOutPage = () => {
     const apiUrl = import.meta.env.VITE_API_URL
     const navigate = useNavigate()
@@ -20,7 +21,7 @@ const CheckOutPage = () => {
         e.preventDefault()
         setLoading(true)
         setMessage("")
-        const response = await fetch(`${apiUrl}/store/orders/create/`, {
+        const response = await authFatch(`${apiUrl}/store/orders/create/`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json'
